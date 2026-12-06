@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# sigmaos-snap — Snap package management for SigmaOS.
+# snapd/snap CLI wrapper: find, list, install, remove, refresh, info.
+# Inspired by Ubuntu Software / snap-store CLI (snap find/snap list).
+#
+# Commands:
+#   sigmaos-snap find QUERY      Search the Snap Store
+#   sigmaos-snap list            List installed snaps
+#   sigmaos-snap install NAME    Install a snap
+#   sigmaos-snap remove NAME     Remove a snap
+#   sigmaos-snap refresh [NAME]  Refresh snaps (all or one)
+#   sigmaos-snap info NAME       Show snap details
+#   sigmaos-snap changes NAME    Show pending changes for a snap
+#   -h, --help                   Show this help
+#
+# Exit code: 0 ok, 1 usage error, 2 snapd not installed/running.
+
+set -u
+PROG="sigmaos-snap"
+SNAP="${SIGMAOS_SNAP_SNAP:-snap}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  find QUERY        Search the Snap Store
+  list              List installed snaps
+  install NAME      Install a snap (classic confinement needs --classic)
+  remove NAME       Remove a snap
+  refresh [NAME]    Refresh all snaps or one
+  info NAME         Show snap details
+  changes NAME      Show pending snap changes
+  -h, --help        Show this help
+
+Env overrides: SIGMAOS_SNAP_SNAP, SIGMAOS_SUDO
+EOF
+}
+
+have_snap() {
+    command -v "$SNAP" >/dev/null 2>&1 || {
+        echo "$PROG: 'snap' not found — install snapd first" >&2; return 2; }
+    systemctl is-active --quiet snapd.socket 2>/dev/null || \
+        systemctl is-active --quiet snapd.service 2>/dev/null || {
+        echo "$PROG: snapd is not running (systemctl start snapd.socket)" >&2; return 2; }
+}
+
+need_name() { [[ -n "${1:-}" ]] || { echo "Usage: $PROG $2 NAME" >&2; return 1; }; }
+
+case "${1:-}" in
+    find)     shift; need_name "${1:-}" find || exit 1; have_snap || exit 2; "$SNAP" find "$@" ;;
+    list|"") have_snap || exit 2; "$SNAP" list ;;
+    install)  shift; need_name "${1:-}" install || exit 1; have_snap || exit 2
+              shift; "$SUDO" "$SNAP" install "$@" ;;
+    remove|rm) shift; need_name "${1:-}" remove || exit 1; have_snap || exit 2
+              "$SUDO" "$SNAP" remove "$@" ;;
+    refresh)  have_snap || exit 2; "$SUDO" "$SNAP" refresh "$@" ;;
+    info)     shift; need_name "${1:-}" info || exit 1; have_snap || exit 2; "$SNAP" info "$@" ;;
+    changes)  shift; need_name "${1:-}" changes || exit 1; have_snap || exit 2; "$SNAP" changes "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
