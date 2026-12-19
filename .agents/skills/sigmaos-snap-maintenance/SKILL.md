@@ -1,6 +1,6 @@
 ---
 name: sigmaos-snap-maintenance
-description: Maintain SigmaOS-snap (sigmaos): Snap package management — snapd/snap CLI wrapper: find, list, install, remove, refresh, info, changes.
+description: "Maintain SigmaOS-snap (sigmaos): Snap package management — snapd/snap CLI wrapper: find, list, install, remove, refresh, info, changes."
 ---
 
 # SigmaOS-snap Maintenance & Parity Skill
