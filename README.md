@@ -26,6 +26,17 @@ Exit code: 0 ok, 1 usage error, 2 snapd not installed/running.
 
 bash -n clean; snapd-absent path verified (clean exit 2)
 
+## Quick start
+
+```sh
+./sigmaos-snap --help
+```
+
+## What's next
+
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh
