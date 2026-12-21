@@ -4,7 +4,7 @@ Snap package management — snapd/snap CLI wrapper: find, list, install, remove,
 
 ## Overview
 
-`SigmaOS-snap` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-snap` — Snap package management — snapd/snap CLI wrapper: find, list, install, remove, refresh, info, changes. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
