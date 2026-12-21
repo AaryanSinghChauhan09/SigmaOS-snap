@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-06
+## Unreleased
 
 ### Added
-- Initial SigmaOS snap component
+
+- initial snap component (2026-12-06, `e97b7b9`)
