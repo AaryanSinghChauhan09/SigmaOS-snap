@@ -8,6 +8,7 @@ kind = "system_tool"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-snap"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Snap package management — snapd/snap CLI wrapper: find, list, install, remove, refresh, info, changes."
 
