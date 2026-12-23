@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-snap` code, tests, manifests, or docu
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "sigmasnap" |
+| **Provides** | "package_management" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
