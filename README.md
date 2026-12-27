@@ -2,7 +2,7 @@
 
 - **Description:** Snap package management — snapd/snap CLI wrapper: find, list, install, remove, refresh, info, changes.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-snap`
 - **Tests:** `tests/` present
 - **Provides:** `package_management`
