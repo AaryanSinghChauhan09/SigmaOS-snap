@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Snap package management — snapd/snap CLI wrapper
- Snap package management — snapd/snap CLI wrapper
+ SigmaOS component: Snap package management — snapd/snap CLI wrapper
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
