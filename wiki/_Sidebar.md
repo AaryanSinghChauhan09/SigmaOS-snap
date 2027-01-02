@@ -1,6 +1,7 @@
 ## SigmaOS-snap
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-snap — Development Plan
 - [snap_Wiki](snap_Wiki.md) — SigmaOS-snap Component Wiki
 
 ## Fleet
