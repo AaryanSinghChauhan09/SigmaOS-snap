@@ -1,0 +1,1 @@
+**SigmaOS-snap** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-snap) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-snap/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
